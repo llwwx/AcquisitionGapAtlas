@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "slots": 4,
+    "gaps": 2,
+    "duplicates": 1,
+    "outside": 0
+  },
+  "details": {
+    "cells": [
+      {
+        "window": "Jan",
+        "tile": "A",
+        "scenes": 1
+      },
+      {
+        "window": "Jan",
+        "tile": "B",
+        "scenes": 0
+      },
+      {
+        "window": "Feb",
+        "tile": "A",
+        "scenes": 1
+      },
+      {
+        "window": "Feb",
+        "tile": "B",
+        "scenes": 0
+      }
+    ],
+    "gaps": [
+      {
+        "window": "Jan",
+        "tile": "B",
+        "scenes": 0
+      },
+      {
+        "window": "Feb",
+        "tile": "B",
+        "scenes": 0
+      }
+    ],
+    "duplicates": [
+      [
+        "A",
+        "a"
+      ]
+    ],
+    "outside": []
+  }
+}

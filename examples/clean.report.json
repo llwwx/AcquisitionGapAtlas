@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "slots": 4,
+    "gaps": 0,
+    "duplicates": 0,
+    "outside": 0
+  },
+  "details": {
+    "cells": [
+      {
+        "window": "Jan",
+        "tile": "A",
+        "scenes": 1
+      },
+      {
+        "window": "Jan",
+        "tile": "B",
+        "scenes": 1
+      },
+      {
+        "window": "Feb",
+        "tile": "A",
+        "scenes": 1
+      },
+      {
+        "window": "Feb",
+        "tile": "B",
+        "scenes": 1
+      }
+    ],
+    "gaps": [],
+    "duplicates": [],
+    "outside": []
+  }
+}
