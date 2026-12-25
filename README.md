@@ -35,6 +35,35 @@ coverage, windows are half-open `[start, end)`, and off-grid rows are listed.
 
 <img src="assets/concept.svg" alt="Flat row count vs. AcquisitionGapAtlas grid on examples/bad.csv" width="100%">
 
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
+
+```python
+import json
+from pathlib import Path
+from acquisitiongapatlas import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["min_scenes"] = 2
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+Expected summary
+
+```json
+{
+  "slots": 4,
+  "gaps": 4,
+  "duplicates": 0,
+  "outside": 0
+}
+```
+
 ## Quick Start
 
 Python 3.11+. No runtime dependencies, GPU, API keys or network calls.

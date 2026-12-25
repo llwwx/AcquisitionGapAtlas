@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AcquisitionGapAtlas：按明确的采集时间窗审计瓦片覆盖" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="AcquisitionGapAtlas：按明确的采集时间窗审计瓦片覆盖" width="100%">
 
 **先证明每个瓦片在每个采集时间窗里都有影像，别等缺失的景悄悄破坏时间序列。**
 
-<img src="assets/badges.svg" alt="python >=3.11 · dependencies 0 · version 0.1.0 · ruff 0.17.8 · license 0BSD">
+<img src="assets/badges.zh-CN.svg" alt="python >=3.11 · dependencies 0 · version 0.1.0 · ruff 0.17.8 · license 0BSD">
 
 [English](README.md) · 简体中文
 
@@ -27,7 +27,36 @@
 AcquisitionGapAtlas 按你声明的**瓦片 × 时间窗网格**检查：每个格子都有计数，空格子报告为缺口；重复的
 `(tile, scene)` 被标记，并且不计入覆盖；时间窗为左闭右开 `[start, end)`；网格外的记录逐条列出。
 
-<img src="assets/concept.svg" alt="对 examples/bad.csv：扁平行计数与 AcquisitionGapAtlas 网格的对比" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="对 examples/bad.csv：扁平行计数与 AcquisitionGapAtlas 网格的对比" width="100%">
+
+### 只改一处，验证判定边界
+
+在内存中修改通过检查的样例，观察判定如何改变。原文件保持不变。
+
+```python
+import json
+from pathlib import Path
+from acquisitiongapatlas import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["min_scenes"] = 2
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+预期摘要
+
+```json
+{
+  "slots": 4,
+  "gaps": 4,
+  "duplicates": 0,
+  "outside": 0
+}
+```
 
 ## 快速开始
 
@@ -50,7 +79,7 @@ python acquisitiongapatlas.py examples/clean.json
 python -m acquisitiongapatlas examples/flagged.json --json
 ```
 
-<img src="assets/demo.svg" alt="clean、flagged 与无效输入的真实命令行输出" width="100%">
+<img src="assets/demo.zh-CN.svg" alt="clean、flagged 与无效输入的真实命令行输出" width="100%">
 
 ## 工作原理
 

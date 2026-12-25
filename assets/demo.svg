@@ -1,42 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc">
-  <title id="title">AcquisitionGapAtlas CLI demo</title>
-  <desc id="desc">Actual CLI output for the clean fixture (exit 0), the flagged fixture (exit 1) and a missing input file (exit 2).</desc>
-  <rect width="960" height="364" rx="14" fill="#0b111c"/>
-  <rect width="960" height="36" rx="14" fill="#182438"/>
-  <rect y="22" width="960" height="14" fill="#182438"/>
-  <circle cx="24" cy="18" r="6" fill="#ff6b6b"/>
-  <circle cx="44" cy="18" r="6" fill="#edb968"/>
-  <circle cx="64" cy="18" r="6" fill="#52d9b0"/>
-  <text x="480" y="23" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8da9c6">acquisitiongapatlas  (bash)</text>
-  <path d="M480 52 V238" stroke="#1f2d44"/>
-
-  <g font-family="Consolas, Menlo, monospace" font-size="13" xml:space="preserve">
-    <text x="28" y="70"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> acquisitiongapatlas examples/clean.json</tspan></text>
-    <text x="28" y="94" fill="#f3f7ff">AcquisitionGapAtlas  |  <tspan fill="#52d9b0" font-weight="700">PASS</tspan></text>
-    <text x="28" y="112" fill="#cdd8e7">  slots                      4</text>
-    <text x="28" y="130" fill="#cdd8e7">  gaps                       0</text>
-    <text x="28" y="148" fill="#cdd8e7">  duplicates                 0</text>
-    <text x="28" y="166" fill="#cdd8e7">  outside                    0</text>
-    <text x="28" y="184" fill="#8da9c6">  use --json for diagnostic details</text>
-    <text x="28" y="212"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> echo $?</tspan></text>
-    <text x="28" y="230" fill="#52d9b0">0</text>
-
-    <text x="504" y="70"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> acquisitiongapatlas examples/flagged.json</tspan></text>
-    <text x="504" y="94" fill="#f3f7ff">AcquisitionGapAtlas  |  <tspan fill="#ffad85" font-weight="700">REVIEW</tspan></text>
-    <text x="504" y="112" fill="#cdd8e7">  slots                      4</text>
-    <text x="504" y="130" fill="#ffad85">  gaps                       2</text>
-    <text x="504" y="148" fill="#ffad85">  duplicates                 1</text>
-    <text x="504" y="166" fill="#cdd8e7">  outside                    0</text>
-    <text x="504" y="184" fill="#8da9c6">  use --json for diagnostic details</text>
-    <text x="504" y="212"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> echo $?</tspan></text>
-    <text x="504" y="230" fill="#ffad85">1</text>
-  </g>
-
-  <path d="M28 254 H932" stroke="#1f2d44"/>
-  <g font-family="Consolas, Menlo, monospace" font-size="13" xml:space="preserve">
-    <text x="28" y="282"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> acquisitiongapatlas examples/nope.json</tspan></text>
-    <text x="28" y="304" fill="#ff8f8f">input error: [Errno 2] No such file or directory: 'examples/nope.json'</text>
-    <text x="28" y="332"><tspan fill="#52d9b0">$</tspan><tspan fill="#f3f7ff"> echo $?</tspan></text>
-    <text x="28" y="350" fill="#ff8f8f">2</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="en">
+<title>AcquisitionGapAtlas CLI output</title>
+<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
+<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">AcquisitionGapAtlas</text>
+<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">Command line  /  sample runs</text>
+<g xml:space="preserve">
+<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
+<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
+<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">Policy passed</text>
+<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 0</text>
+<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#b9acff" text-anchor="start">$ acquisitiongapatlas examples/clean.json</text>
+<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">AcquisitionGapAtlas  |  PASS</text>
+<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  slots                      4</text>
+<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  gaps                       0</text>
+<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  duplicates                 0</text>
+<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  outside                    0</text>
+<text x="37" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
+<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
+<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">Review required</text>
+<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 1</text>
+<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#b9acff" text-anchor="start">$ acquisitiongapatlas examples/flagged.json</text>
+<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">AcquisitionGapAtlas  |  REVIEW</text>
+<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  slots                      4</text>
+<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  gaps                       2</text>
+<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  duplicates                 1</text>
+<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  outside                    0</text>
+<text x="502" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+</g>
 </svg>

@@ -1,58 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
-  <title id="title">Same CSV, two answers</title>
-  <desc id="desc">A flat group-by over examples/bad.csv hides the missing tile B and counts a duplicated scene. The explicit tile by window grid reports two gaps and one duplicate.</desc>
-  <rect width="960" height="340" rx="18" fill="#101827"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="40" y="40" font-size="20" font-weight="700" fill="#f3f7ff">Same CSV, two answers</text>
-    <text x="40" y="60" font-size="13" fill="#8da9c6">examples/bad.csv checked against tiles [A, B], windows Jan and Feb, min_scenes = 1</text>
-  </g>
-
-  <rect x="40" y="76" width="420" height="244" rx="14" fill="#182438" stroke="#34465f"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="62" y="104" font-size="16" font-weight="700" fill="#f3f7ff">Flat row count</text>
-    <text x="438" y="104" font-size="12" font-weight="700" text-anchor="end" fill="#ffad85">MISLEADING</text>
-  </g>
-  <rect x="54" y="166" width="256" height="20" rx="4" fill="#3d2420"/>
-  <g font-family="Consolas, Menlo, monospace" font-size="13" xml:space="preserve">
-    <text x="62" y="138" fill="#8da9c6">tile  date        scene</text>
-    <text x="62" y="160" fill="#cdd8e7">A     2024-01-01  a</text>
-    <text x="62" y="180" fill="#cdd8e7">A     2024-01-01  a</text>
-    <text x="62" y="200" fill="#cdd8e7">A     2024-02-01  c</text>
-    <text x="320" y="180" font-size="12" fill="#ffad85">same scene ID</text>
-  </g>
-  <path d="M62 216 H438" stroke="#2c3d55"/>
-  <g font-family="Consolas, Menlo, monospace" xml:space="preserve">
-    <text x="62" y="242" font-size="12" fill="#8da9c6">GROUP BY tile</text>
-    <text x="62" y="268" font-size="14" fill="#cdd8e7">A   3 rows</text>
-    <text x="438" y="268" font-size="12" text-anchor="end" fill="#edb968">looks over-covered</text>
-    <text x="62" y="296" font-size="14" fill="#cdd8e7">B   (no rows, no group)</text>
-    <text x="438" y="296" font-size="12" text-anchor="end" fill="#ffad85">gap is invisible</text>
-  </g>
-
-  <path d="M468 198 H490" stroke="#52d9b0" stroke-width="2"/>
-  <path d="M486 192 L494 198 L486 204 Z" fill="#52d9b0"/>
-
-  <rect x="500" y="76" width="420" height="244" rx="14" fill="#182438" stroke="#34465f"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <text x="522" y="104" font-size="16" font-weight="700" fill="#f3f7ff">AcquisitionGapAtlas grid</text>
-    <text x="898" y="104" font-size="12" font-weight="700" text-anchor="end" fill="#ffad85">REVIEW  exit 1</text>
-  </g>
-  <g font-family="Consolas, Menlo, monospace">
-    <text x="679" y="132" font-size="13" text-anchor="middle" fill="#b9c9df">Jan</text>
-    <text x="829" y="132" font-size="13" text-anchor="middle" fill="#b9c9df">Feb</text>
-    <text x="679" y="148" font-size="10" text-anchor="middle" fill="#8da9c6">[2024-01-01, 2024-02-01)</text>
-    <text x="829" y="148" font-size="10" text-anchor="middle" fill="#8da9c6">[2024-02-01, 2024-03-01)</text>
-    <text x="580" y="184" font-size="14" text-anchor="middle" fill="#b9c9df">A</text>
-    <text x="580" y="232" font-size="14" text-anchor="middle" fill="#b9c9df">B</text>
-    <rect x="610" y="158" width="138" height="40" rx="6" fill="#123a33" stroke="#52d9b0"/>
-    <text x="679" y="183" font-size="15" text-anchor="middle" fill="#52d9b0">1</text>
-    <rect x="760" y="158" width="138" height="40" rx="6" fill="#123a33" stroke="#52d9b0"/>
-    <text x="829" y="183" font-size="15" text-anchor="middle" fill="#52d9b0">1</text>
-    <rect x="610" y="206" width="138" height="40" rx="6" fill="#3d2420" stroke="#ffad85"/>
-    <text x="679" y="231" font-size="14" text-anchor="middle" fill="#ffad85" xml:space="preserve">0  GAP</text>
-    <rect x="760" y="206" width="138" height="40" rx="6" fill="#3d2420" stroke="#ffad85"/>
-    <text x="829" y="231" font-size="14" text-anchor="middle" fill="#ffad85" xml:space="preserve">0  GAP</text>
-    <text x="522" y="276" font-size="12" fill="#cdd8e7">duplicate (A, a) skipped: it never fills a slot</text>
-    <text x="522" y="298" font-size="12" fill="#cdd8e7">2024-02-01 counts in Feb: window end is exclusive</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
+<title>AcquisitionGapAtlas · One tile has no observations.</title>
+<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
+<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">One tile has no observations.</text>
+<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
+<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
+<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
+<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
+<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
+<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">gaps</text>
+<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
+<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">duplicates</text>
+<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
+<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">slots</text>
+<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">4</text>
+<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
+<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
+<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
+<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
+<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
+<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">gaps</text>
+<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">duplicates</text>
+<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">slots</text>
+<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">4</text>
+<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
 </svg>
