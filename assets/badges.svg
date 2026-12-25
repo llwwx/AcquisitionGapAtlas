@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="22" viewBox="0 0 484 22" role="img" aria-label="python &gt;=3.11, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD">
+  <title>python &gt;=3.11 | dependencies 0 | version 0.1.0 | ruff 0.17.8 | license 0BSD</title>
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+    <clipPath id="c1"><rect x="0" width="96" height="22" rx="4"/></clipPath>
+    <clipPath id="c2"><rect x="102" width="102" height="22" rx="4"/></clipPath>
+    <clipPath id="c3"><rect x="210" width="92" height="22" rx="4"/></clipPath>
+    <clipPath id="c4"><rect x="308" width="80" height="22" rx="4"/></clipPath>
+    <clipPath id="c5"><rect x="394" width="90" height="22" rx="4"/></clipPath>
+  </defs>
+  <g font-family="Verdana, DejaVu Sans, Geneva, sans-serif" font-size="11" text-anchor="middle">
+    <g clip-path="url(#c1)">
+      <rect x="0" width="50" height="22" fill="#2b3648"/>
+      <rect x="50" width="46" height="22" fill="#3572a5"/>
+      <rect x="0" width="96" height="22" fill="url(#shine)"/>
+      <text x="25" y="15" fill="#ffffff">python</text>
+      <text x="73" y="15" fill="#ffffff">&gt;=3.11</text>
+    </g>
+    <g clip-path="url(#c2)">
+      <rect x="102" width="80" height="22" fill="#2b3648"/>
+      <rect x="182" width="22" height="22" fill="#2f9e6e"/>
+      <rect x="102" width="102" height="22" fill="url(#shine)"/>
+      <text x="142" y="15" fill="#ffffff">dependencies</text>
+      <text x="193" y="15" fill="#ffffff">0</text>
+    </g>
+    <g clip-path="url(#c3)">
+      <rect x="210" width="52" height="22" fill="#2b3648"/>
+      <rect x="262" width="40" height="22" fill="#b7791f"/>
+      <rect x="210" width="92" height="22" fill="url(#shine)"/>
+      <text x="236" y="15" fill="#ffffff">version</text>
+      <text x="282" y="15" fill="#ffffff">0.1.0</text>
+    </g>
+    <g clip-path="url(#c4)">
+      <rect x="308" width="34" height="22" fill="#2b3648"/>
+      <rect x="342" width="46" height="22" fill="#7a4fc9"/>
+      <rect x="308" width="80" height="22" fill="url(#shine)"/>
+      <text x="325" y="15" fill="#ffffff">ruff</text>
+      <text x="365" y="15" fill="#ffffff">0.17.8</text>
+    </g>
+    <g clip-path="url(#c5)">
+      <rect x="394" width="50" height="22" fill="#2b3648"/>
+      <rect x="444" width="40" height="22" fill="#c0563b"/>
+      <rect x="394" width="90" height="22" fill="url(#shine)"/>
+      <text x="419" y="15" fill="#ffffff">license</text>
+      <text x="464" y="15" fill="#ffffff">0BSD</text>
+    </g>
+  </g>
+</svg>
