@@ -122,7 +122,7 @@ python -m acquisitiongapatlas examples/flagged.json --json
    - 已出现过的 `(tile, scene)` 记入 `duplicates` 并跳过，不会增加覆盖。
    - 否则把该行计入满足 `s_w <= date < e_w` 的时间窗 `w`。
    - 瓦片不在 `T` 中，或日期不落在任何时间窗内的行，记入 `outside`。
-4. **判定。** `scenes < k` 的格子记入 `gaps`。
+4. **判定。** 当 `scenes < k` 或启用日期门槛后 `distinct_days < min_distinct_days` 时，该格在 `gaps` 中只出现一次。
    `ok = 无缺口 且 无重复 且 无网格外记录`。
 
 以 `examples/bad.csv` 为例：瓦片 `A` 每个时间窗各有一景真实影像（重复的 `a` 算重复），瓦片 `B`
@@ -177,6 +177,7 @@ missing tile=B window=Feb scenes=0
 | `tiles` | 字符串数组 | 非空、唯一、不含空字符串。 |
 | `windows` | 对象数组 | 非空。每项为 `{"id", "start", "end"}`，日期为 ISO `YYYY-MM-DD` 且 `start < end`。ID 唯一，时间窗互不重叠，每个时间窗为左闭右开 `[start, end)`。 |
 | `min_scenes` | 整数 | `1 ≤ min_scenes ≤ 100000`，不接受布尔值。 |
+| `min_distinct_days` | 整数 | 可选，范围为 1 至 100000。启用后各格增加 `distinct_days`。去重后，同一瓦片和时间窗内的每个日历日只计一次。 |
 
 CSV 文件（UTF-8，允许 BOM）：
 
@@ -186,7 +187,7 @@ CSV 文件（UTF-8，允许 BOM）：
 | `date` | ISO `YYYY-MM-DD` 采集日期。 |
 | `scene` | 非空景 ID。重复出现的 `(tile, scene)` 算重复。 |
 
-多余的列会被忽略。缺少 `tile`/`date`/`scene` 表头、日期格式错误、景 ID 为空、JSON 重复键、
+表头须唯一，每行列数须与表头一致，之后才会忽略多余列。瓦片和景 ID 均须包含非空白字符。缺少 `tile`/`date`/`scene` 表头、日期格式错误、景 ID 为空、JSON 重复键、
 `NaN`/`Infinity`、根节点不是对象，都属于输入错误（退出码 `2`）。
 
 ## 输出契约
@@ -219,7 +220,7 @@ CSV 文件（UTF-8，允许 BOM）：
 | 键 | 含义 |
 | --- | --- |
 | `details.cells` | 全部格子，先按时间窗开始日期排序，再按 `tiles` 中的顺序排列。 |
-| `details.gaps` | `scenes < min_scenes` 的格子。 |
+| `details.gaps` | 景数或可选的独立日期数未达标的格子。 |
 | `details.duplicates` | 首次之后每次重复出现的 `[tile, scene]`。 |
 | `details.outside` | 瓦片未知或日期不在任何时间窗内的行，格式为 `[tile, date, scene]`。 |
 
@@ -238,7 +239,7 @@ usage: acquisitiongapatlas [-h] [--version] [--json] input
 
 | 退出码 | 含义 |
 | --- | --- |
-| `0` | 通过：每个格子都达到 `min_scenes`，且无重复、无网格外记录。 |
+| `0` | 通过：每个格子都达到已配置的全部门槛，且无重复、无网格外记录。 |
 | `1` | 需复核：输入合法，但存在缺口、重复或网格外记录。 |
 | `2` | 输入错误：文件不可读、JSON/CSV 格式错误或违反契约。详情输出到 stderr。 |
 

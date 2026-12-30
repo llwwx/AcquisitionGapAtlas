@@ -130,7 +130,7 @@ Given tiles `T`, windows `W = {[s_w, e_w)}` and a threshold `min_scenes = k`:
    - A `(tile, scene)` pair seen before goes to `duplicates` and is skipped, so it never adds coverage.
    - Otherwise the row goes to the window `w` where `s_w <= date < e_w`.
    - Rows whose tile is not in `T`, or whose date is in no window, go to `outside`.
-4. **Decide.** Slots with `scenes < k` go to `gaps`.
+4. **Decide.** A slot goes to `gaps` once if `scenes < k` or, when configured, `distinct_days < min_distinct_days`.
    `ok = (no gaps) and (no duplicates) and (no outside rows)`.
 
 With `examples/bad.csv`, tile `A` has one real scene per window (the repeated `a` is a duplicate),
@@ -187,6 +187,7 @@ The input is a UTF-8 JSON object. See [examples/clean.json](examples/clean.json)
 | `tiles` | array of string | Non-empty, unique, no empty strings. |
 | `windows` | array of object | Non-empty. Each item is `{"id", "start", "end"}` with ISO `YYYY-MM-DD` dates and `start < end`. IDs are unique, windows do not overlap, and each window is half-open `[start, end)`. |
 | `min_scenes` | integer | `1 ≤ min_scenes ≤ 100000`. Booleans are rejected. |
+| `min_distinct_days` | integer | Optional, 1 to 100000. Adds `distinct_days` to each cell. Count each calendar date once per tile and window after deduplication. |
 
 CSV file (UTF-8, BOM allowed):
 
@@ -196,7 +197,7 @@ CSV file (UTF-8, BOM allowed):
 | `date` | ISO `YYYY-MM-DD` acquisition date. |
 | `scene` | Non-empty scene ID. A repeated `(tile, scene)` pair is a duplicate. |
 
-Extra columns are ignored. Missing `tile`/`date`/`scene` headers, malformed dates, empty scene IDs,
+Extra columns are ignored after checking for unique headers and consistent row widths. Both tile and scene IDs must contain a non-whitespace character. Missing `tile`/`date`/`scene` headers, malformed dates, empty scene IDs,
 duplicate JSON keys, `NaN`/`Infinity`, and non-object roots are input errors (exit `2`).
 
 ## Output Contract
@@ -230,7 +231,7 @@ compacted here:
 | Key | Meaning |
 | --- | --- |
 | `details.cells` | Every slot, ordered by window start date and then by the `tiles` order. |
-| `details.gaps` | Slots with `scenes < min_scenes`. |
+| `details.gaps` | Slots below the scene threshold or the optional distinct-date threshold. |
 | `details.duplicates` | `[tile, scene]` for every repeated occurrence after the first. |
 | `details.outside` | `[tile, date, scene]` for rows with an unknown tile or a date outside every window. |
 
@@ -249,7 +250,7 @@ usage: acquisitiongapatlas [-h] [--version] [--json] input
 
 | Exit code | Meaning |
 | --- | --- |
-| `0` | PASS: every slot meets `min_scenes`, with no duplicates and no outside rows. |
+| `0` | PASS: every slot meets all configured thresholds, with no duplicates and no outside rows. |
 | `1` | REVIEW: valid input with at least one gap, duplicate or outside row. |
 | `2` | Input error: unreadable file, malformed JSON or CSV, or a contract violation. Details go to stderr. |
 
