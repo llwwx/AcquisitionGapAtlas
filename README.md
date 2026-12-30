@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AcquisitionGapAtlas — audit tile coverage across explicit acquisition windows" width="100%">
+<img src="assets/banner.svg" alt="AcquisitionGapAtlas · January and February 2024, with the four recorded visits marked" width="100%">
 
-**Prove every tile has imagery in every acquisition window — before a missing scene silently breaks your time series.**
-
-<img src="assets/badges.svg" alt="python >=3.11 · dependencies 0 · version 0.1.0 · ruff 0.17.8 · license 0BSD">
+**Find tiles that lack enough distinct acquisition days before building a satellite composite.**
 
 English · [简体中文](README.zh-CN.md)
 
 [Why](#why-acquisitiongapatlas) · [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Recipes](#integration-recipes) · [Input](#input-contract) · [Output](#output-contract) · [CLI](#cli-reference) · [Limits](#scope-and-limits) · [Development](#development-and-verification)
 
 </div>
+
+Two scenes can come from the same pass. A winter mosaic that needs separate visits should count **dates per tile**, even when the file count looks right.
 
 ## One minute · Count revisits on separate days
 
@@ -45,6 +45,8 @@ python acquisitiongapatlas.py examples/repeat_visits.json --json
 
 ---
 
+<img src="assets/demo.svg" alt="repeat_visits.json · AcquisitionGapAtlas terminal output and exit 0" width="100%">
+
 ## Why AcquisitionGapAtlas?
 
 Satellite and drone time-series pipelines usually assume that every tile was observed in every
@@ -64,7 +66,9 @@ AcquisitionGapAtlas checks an explicit **tile × window grid** you declare. Ever
 empty slots are reported as gaps, repeated `(tile, scene)` pairs are flagged and never count toward
 coverage, windows are half-open `[start, end)`, and off-grid rows are listed.
 
-<img src="assets/concept.svg" alt="Flat row count vs. AcquisitionGapAtlas grid on examples/bad.csv" width="100%">
+<img src="assets/concept.svg" alt="January and February 2024, with the four recorded visits marked" width="100%">
+
+Tile A has observations on 1 January and 1 February. Tile B has 27 January and **29 February**. Both tiles have two dates inside the winter window.
 
 ### A single change that triggers review
 
@@ -115,8 +119,6 @@ You can also run it without installing:
 python acquisitiongapatlas.py examples/clean.json
 python -m acquisitiongapatlas examples/flagged.json --json
 ```
-
-<img src="assets/demo.svg" alt="Actual CLI output for clean, flagged and invalid inputs" width="100%">
 
 ## How It Works
 
@@ -267,6 +269,8 @@ usage: acquisitiongapatlas [-h] [--version] [--json] input
   the network.
 
 ## Development and Verification
+
+<img src="assets/badges.svg" alt="python >
 
 The same commands run in [CI](.github/workflows/ci.yml) on Ubuntu, Windows and macOS with Python
 3.11 and 3.12:

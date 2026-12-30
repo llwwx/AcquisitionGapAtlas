@@ -1,28 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>AcquisitionGapAtlas · Audit tile coverage across explicit acquisition windows.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#b9acff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#b9acff" text-anchor="start">SATELLITE  IMAGERY</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="41.9" font-weight="700" fill="#eff6ff" text-anchor="start">AcquisitionGapAtlas</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17.9" font-weight="400" fill="#b7c8df" text-anchor="start">Audit tile coverage across explicit acquisition</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">windows.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#b9acff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">gaps</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">AcquisitionGapAtlas</title>
+<desc id="desc">Find tiles that lack enough distinct acquisition days before building a satellite composite.</desc>
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#112e39"/><stop offset="0.5" stop-color="#19464b"/><stop offset="1" stop-color="#216357"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="url(#dawn)"/>
+<path d="M485 239Q588 100 723 183T974 120" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 248Q588 113 723 192T974 131" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 257Q588 126 723 201T974 142" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 266Q588 139 723 210T974 153" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 275Q588 152 723 219T974 164" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 284Q588 165 723 228T974 175" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 293Q588 178 723 237T974 186" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 302Q588 191 723 246T974 197" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<path d="M485 311Q588 204 723 255T974 208" fill="none" stroke="#69c6b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.42"/>
+<circle cx="733" cy="126" r="78" fill="#fde584"/>
+<path d="M517 220Q590 116 706 165T970 106V295H517Z" fill="#20665d"/>
+<path d="M502 242Q595 159 693 195T974 139V295H502Z" fill="#122f38"/>
+<path d="M827 67L642 228H751Z" fill="#fdfbf1" opacity="0.17"/>
+<g transform="translate(837 63) rotate(33) scale(0.93)">
+<rect x="-13" y="-20" width="26" height="40" rx="4" fill="#fdfbf1"/>
+<rect x="-67" y="-15" width="49" height="30" rx="3" fill="#69c6b7"/>
+<rect x="18" y="-15" width="49" height="30" rx="3" fill="#69c6b7"/>
+<path d="M-54 -15L-54 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-42 -15L-42 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-30 -15L-30 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M31 -15L31 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 -15L43 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M55 -15L55 15" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-68 0L-14 0" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 0L68 0" fill="none" stroke="#122f38" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text style="white-space:pre" x="44" y="57" font-size="17" fill="#fde584" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">2024    /    WINTER WINDOW</text>
+<text x="40" y="130" font-size="50.8" fill="#fdfbf1" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">AcquisitionGapAtlas</text>
+<text x="45" y="177" font-size="26" fill="#fdfbf1" font-weight="500">A date for every revisit.</text>
+<text style="white-space:pre" x="46" y="240" font-size="18" fill="#69c6b7" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2024-01-01    →    2024-03-01</text>
+<text x="679" y="251" font-size="18" fill="#fde584" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">A</text>
+<text x="815" y="251" font-size="18" fill="#69c6b7" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">B</text>
+<path d="M703 245L798 245" fill="none" stroke="#fdfbf1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.5" stroke-dasharray="4 5"/>
 </svg>

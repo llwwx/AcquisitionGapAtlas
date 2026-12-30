@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="AcquisitionGapAtlas：按明确的采集时间窗审计瓦片覆盖" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="AcquisitionGapAtlas · 2024 年 1 月和 2 月的四次采集日历" width="100%">
 
-**先证明每个瓦片在每个采集时间窗里都有影像，别等缺失的景悄悄破坏时间序列。**
-
-<img src="assets/badges.zh-CN.svg" alt="python >=3.11 · dependencies 0 · version 0.1.0 · ruff 0.17.8 · license 0BSD">
+**合成卫星影像前，找出独立采集日期不足的瓦片。**
 
 [English](README.md) · 简体中文
 
 [为什么](#为什么需要-acquisitiongapatlas) · [快速开始](#快速开始) · [工作原理](#工作原理) · [集成示例](#集成示例) · [输入](#输入契约) · [输出](#输出契约) · [命令行](#命令行参考) · [限制](#适用范围与限制) · [开发](#开发与验证)
 
 </div>
+
+两景影像可能来自同一次过境。制作要求多次观测的冬季镶嵌图时，即使文件数达标，也要核对**每个瓦片有几个采集日期**。
 
 ## 一分钟上手 · 按独立日期检查复访
 
@@ -45,6 +45,8 @@ python acquisitiongapatlas.py examples/repeat_visits.json --json
 
 ---
 
+<img src="assets/demo.zh-CN.svg" alt="repeat_visits.json 的终端结果及退出码 0" width="100%">
+
 ## 为什么需要 AcquisitionGapAtlas
 
 卫星和无人机时间序列流程通常默认：每个瓦片在每个合成时间窗内都有观测。景清单一般是扁平的 CSV
@@ -58,7 +60,9 @@ python acquisitiongapatlas.py examples/repeat_visits.json --json
 AcquisitionGapAtlas 按你声明的**瓦片 × 时间窗网格**检查：每个格子都有计数，空格子报告为缺口；重复的
 `(tile, scene)` 被标记，并且不计入覆盖；时间窗为左闭右开 `[start, end)`；网格外的记录逐条列出。
 
-<img src="assets/concept.zh-CN.svg" alt="对 examples/bad.csv：扁平行计数与 AcquisitionGapAtlas 网格的对比" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="2024 年 1 月和 2 月的四次采集日历" width="100%">
+
+瓦片 A 的采集日为 1 月 1 日和 2 月 1 日，瓦片 B 为 1 月 27 日和 **2 月 29 日**。两块瓦片在冬季窗口内都覆盖两个不同日期。
 
 ### 只改一处，验证判定边界
 
@@ -109,8 +113,6 @@ acquisitiongapatlas examples/flagged.json --json   # 完整诊断报告
 python acquisitiongapatlas.py examples/clean.json
 python -m acquisitiongapatlas examples/flagged.json --json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="clean、flagged 与无效输入的真实命令行输出" width="100%">
 
 ## 工作原理
 
@@ -252,6 +254,8 @@ usage: acquisitiongapatlas [-h] [--version] [--json] input
 - **本地、有界。** 只读取一个不超过 10 MB 的 CSV，读一遍，不从任何目录服务或网络拉取数据。
 
 ## 开发与验证
+
+<img src="assets/badges.zh-CN.svg" alt="python >
 
 [CI](.github/workflows/ci.yml) 在 Ubuntu、Windows、macOS 上用 Python 3.11 和 3.12 运行同样的命令：
 
