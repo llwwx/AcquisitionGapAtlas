@@ -12,6 +12,37 @@ English · [简体中文](README.zh-CN.md)
 
 </div>
 
+## One minute · Count revisits on separate days
+
+A winter composite needs two acquisition dates per tile. Set `min_scenes: 2` and `min_distinct_days: 2`. The four rows of [good.csv](examples/good.csv) cover both A and B.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python acquisitiongapatlas.py examples/repeat_visits.json --json
+```
+
+[Input](examples/repeat_visits.json) · [Full report](examples/repeat_visits.report.json) · Exit `0` · `details.cells`
+
+```json
+[
+  {
+    "window": "winter",
+    "tile": "A",
+    "scenes": 2,
+    "distinct_days": 2
+  },
+  {
+    "window": "winter",
+    "tile": "B",
+    "scenes": 2,
+    "distinct_days": 2
+  }
+]
+```
+
+`min_distinct_days` accepts integers from 1 to 100000. It counts distinct calendar dates **after** deduplicating `(tile, scene)` in each inventory. A cell missing either threshold appears once in `gaps`. Two scenes on one date still represent one visit. Windows are half-open, with at most one million tile/window cells. Header names must be unique and rows must match header width.
+
 ---
 
 ## Why AcquisitionGapAtlas?

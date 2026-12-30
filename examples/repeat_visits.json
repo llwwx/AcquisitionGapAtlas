@@ -1,0 +1,16 @@
+{
+  "csv": "good.csv",
+  "tiles": [
+    "A",
+    "B"
+  ],
+  "windows": [
+    {
+      "start": "2024-01-01",
+      "end": "2024-03-01",
+      "id": "winter"
+    }
+  ],
+  "min_scenes": 2,
+  "min_distinct_days": 2
+}

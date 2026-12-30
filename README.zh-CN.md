@@ -12,6 +12,37 @@
 
 </div>
 
+## 一分钟上手 · 按独立日期检查复访
+
+冬季合成要求每块瓦片至少有两个独立采集日。设置 `min_scenes: 2` 和 `min_distinct_days: 2`，[good.csv](examples/good.csv) 的四行记录可覆盖 A、B 两块瓦片。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python acquisitiongapatlas.py examples/repeat_visits.json --json
+```
+
+[完整输入](examples/repeat_visits.json) · [完整报告](examples/repeat_visits.report.json) · 退出码 `0` · `details.cells`
+
+```json
+[
+  {
+    "window": "winter",
+    "tile": "A",
+    "scenes": 2,
+    "distinct_days": 2
+  },
+  {
+    "window": "winter",
+    "tile": "B",
+    "scenes": 2,
+    "distinct_days": 2
+  }
+]
+```
+
+`min_distinct_days` 可取 1 至 100000 的整数。先按清单内的 `(tile, scene)` 去重，再在各时间窗内按日期计数。同日两景仍只算一次复访。任一门槛未达到，该格在 `gaps` 中只出现一次。时间窗左闭右开，网格最多一百万格。CSV 列名必须唯一，每行列数须与表头一致。
+
 ---
 
 ## 为什么需要 AcquisitionGapAtlas

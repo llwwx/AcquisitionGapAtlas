@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Audit tile coverage across explicit acquisition windows."""
 
 from __future__ import annotations
 
@@ -51,8 +51,29 @@ PROJECT = "AcquisitionGapAtlas"
 TAGLINE = "Audit tile coverage across explicit acquisition windows."
 
 
-def analyze(data, base_dir):
+def _inventory(path):
     import csv
+
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        try:
+            fields = reader.fieldnames or []
+            if not {"tile", "date", "scene"} <= set(fields) or len(fields) != len(set(fields)):
+                raise ValueError("CSV headers must be unique and include tile, date, scene")
+            for row in reader:
+                if None in row or None in row.values():
+                    raise ValueError(f"CSV row width at line {reader.line_num}")
+                if not row["tile"].strip():
+                    raise ValueError(f"empty tile at line {reader.line_num}")
+                if not row["scene"].strip():
+                    raise ValueError(f"empty scene at line {reader.line_num}")
+                yield row
+        except csv.Error as exc:
+            raise ValueError(f"CSV error near line {reader.line_num}: {exc}") from exc
+
+
+def analyze(data, base_dir):
+    from bisect import bisect_right
     from datetime import date
 
     tiles = data["tiles"]
@@ -69,12 +90,18 @@ def analyze(data, base_dir):
     )
     if (
         not windows
+        or any(not isinstance(c, str) or not c.strip() for _, _, c in windows)
         or len({c for _, _, c in windows}) != len(windows)
         or any(a >= b for a, b, _ in windows)
         or any(b > c for (_, b, _), (c, _, _) in zip(windows, windows[1:], strict=False))
     ):
         raise ValueError("windows")
     cap = integer(data["min_scenes"], 1, 100000)
+    min_days = integer(data.get("min_distinct_days", 1), 1, 100000)
+    by_day = "min_distinct_days" in data
+    starts = [a for a, _, _ in windows]
+    if len(windows) * len(tiles) > 1_000_000:
+        raise ValueError("coverage grid exceeds 1000000 cells")
     p = (base_dir / data["csv"]).resolve()
     if not p.is_relative_to(base_dir.resolve()) or p.stat().st_size > 10_000_000:
         raise ValueError("CSV path/size")
@@ -82,28 +109,33 @@ def analyze(data, base_dir):
     seen = set()
     outside = []
     dupes = []
-    with p.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f)
-        if reader.fieldnames is None or not {"tile", "date", "scene"} <= set(reader.fieldnames):
-            raise ValueError("CSV headers")
-        for row in reader:
-            tile = row["tile"]
-            day = date.fromisoformat(row["date"])
-            scene = row["scene"]
-            if not scene:
-                raise ValueError("empty scene")
-            key = (tile, scene)
-            if key in seen:
-                dupes.append(list(key))
-                continue
-            seen.add(key)
-            match = next((i for a, b, i in windows if a <= day < b), None)
-            if (match, tile) not in counts:
-                outside.append([tile, day.isoformat(), scene])
-                continue
-            counts[match, tile] += 1
-    cells = [{"window": i, "tile": t, "scenes": n} for (i, t), n in counts.items()]
-    gaps = [r for r in cells if r["scenes"] < cap]
+    dates = {}
+    for row in _inventory(p):
+        tile, scene = row["tile"], row["scene"]
+        day = date.fromisoformat(row["date"])
+        key = (tile, scene)
+        if key in seen:
+            dupes.append(list(key))
+            continue
+        seen.add(key)
+        index = bisect_right(starts, day) - 1
+        slot = (windows[index][2], tile)
+        if index < 0 or day >= windows[index][1] or slot not in counts:
+            outside.append([tile, day.isoformat(), scene])
+            continue
+        counts[slot] += 1
+        if by_day:
+            dates.setdefault(slot, set()).add(day)
+    cells = []
+    gaps = []
+    for slot, n in counts.items():
+        window, tile = slot
+        cell = {"window": window, "tile": tile, "scenes": n}
+        if by_day:
+            cell["distinct_days"] = len(dates.get(slot, ()))
+        cells.append(cell)
+        if n < cap or (by_day and cell["distinct_days"] < min_days):
+            gaps.append(cell)
     return report(
         not (gaps or outside or dupes),
         {"slots": len(cells), "gaps": len(gaps), "duplicates": len(dupes), "outside": len(outside)},
@@ -127,7 +159,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "slots": 2,
+    "gaps": 0,
+    "duplicates": 0,
+    "outside": 0
+  },
+  "details": {
+    "cells": [
+      {
+        "window": "winter",
+        "tile": "A",
+        "scenes": 2,
+        "distinct_days": 2
+      },
+      {
+        "window": "winter",
+        "tile": "B",
+        "scenes": 2,
+        "distinct_days": 2
+      }
+    ],
+    "gaps": [],
+    "duplicates": [],
+    "outside": []
+  }
+}
